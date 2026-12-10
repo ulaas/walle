@@ -266,7 +266,7 @@ async fn handle(sh: Arc<Shared>, cmd: Command) {
         Command::SetLocal { key, path, fit, target } => set_wallpaper(&sh, key, path, fit, target).await,
         Command::Desktop => {
             let worker = sh.clone();
-            let found = tokio::task::spawn_blocking(move || {
+            let _ = tokio::task::spawn_blocking(move || {
                 let custom = worker.config.read().unwrap().linux_set_command.clone();
                 let displays = desktop_displays(&worker.paths, &custom);
                 let mut shown = worker.shown.lock().unwrap();
@@ -280,13 +280,13 @@ async fn handle(sh: Arc<Shared>, cmd: Command) {
                         keys = desktop_current().iter().filter_map(|p| lib.key_for_path(p).ok().flatten()).collect();
                     }
                 }
-                (displays, keys)
+                // Sent before the lock is let go: a wallpaper set meanwhile is reported after
+                // this, and this stale answer cannot overwrite it.
+                worker.emit(Event::Displays(displays));
+                worker.emit(Event::OnDesktop(keys));
+                drop(shown);
             })
             .await;
-            if let Ok((displays, keys)) = found {
-                sh.emit(Event::Displays(displays));
-                sh.emit(Event::OnDesktop(keys));
-            }
         }
         Command::Import(paths) => {
             let items = tokio::task::spawn_blocking(move || {
