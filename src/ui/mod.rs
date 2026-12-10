@@ -1608,6 +1608,9 @@ impl App {
                     if ui.button(with_icon(ph::EXPORT, "Export")).on_hover_text("Export the whole library (statuses, ratings, tags, notes) to JSON").clicked() {
                         self.actions.push(Action::Pick(pickers::Pick::ExportTo));
                     }
+                    if ui.button(with_icon(ph::ARROW_SQUARE_IN, "Import")).on_hover_text("Import a walle library export (.json): adds its entries and merges statuses, ratings, tags and notes").clicked() {
+                        self.actions.push(Action::Pick(pickers::Pick::ImportExport));
+                    }
                     if ui.button(with_icon(ph::PLUS, "Import images")).on_hover_text("Add image files from your computer to the library").clicked() {
                         self.actions.push(Action::Pick(pickers::Pick::ImportImages));
                     }

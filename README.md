@@ -119,7 +119,7 @@ Hovering a card shows quick actions: consider, keep, reject and set wallpaper. R
 
 * **Browse** searches the selected source. Wallpapers you rejected stay hidden.
 * **Considering** is your shortlist.
-* **Library** shows what you kept. Kept wallpapers are downloaded right away, so they work offline. You can filter by text (including your tags), tag, rating, orientation and source, and sort by date, rating or resolution. Export writes a JSON backup. Import it from Settings or drop the file on the window.
+* **Library** shows what you kept. Kept wallpapers are downloaded right away, so they work offline. You can filter by text (including your tags), tag, rating, orientation and source, and sort by date, rating or resolution. Export writes a JSON backup. Import brings it back (also in Settings, or drop the file on the window).
 * **Compare**: in Considering, *Compare all* (or select a few and press *Compare*) shows two wallpapers side by side. Pick the better one with ←/→ or a click. The winner stays on and faces the next one. ↑ keeps both, and Backspace undoes. You choose what happens to the loser: reject it, take it off the shortlist, or leave it. At the end you can keep the finalists or set the winner as your wallpaper.
 * **History** lists wallpapers you have set. The card of the current desktop wallpaper is marked *ON DESKTOP*.
 * **Duplicates**: walle recognises the same picture across searches and sources from its thumbnail. Results that match something in your library get a badge. *Hide duplicates of my library* filters them out. Library > *Duplicates* groups near-identical wallpapers you have collected.
