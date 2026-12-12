@@ -85,6 +85,8 @@ cargo run --release
 
 On Linux you need the usual egui system libraries (X11/Wayland, `libxkbcommon`, GL). On macOS you need Xcode's command line tools (`xcode-select --install`).
 
+To build walle and put it in `~/.local/bin` (`%USERPROFILE%\.local\bin` on Windows), run `cargo xtask install`. It replaces a copy that is there, also while that copy is running. `cargo xtask install --dir <folder>` installs to another folder.
+
 To pack walle the way a release does, run `scripts/package.sh <version> <platform>`. On a Mac, `scripts/package-macos.sh` builds for Apple Silicon (`aarch64-apple-darwin`), assembles `walle.app` with its icon, signs it ad hoc and writes `dist/walle-macos-arm64.dmg`. It needs `rsvg-convert` for the icon (`brew install librsvg`). Set `MACOS_SIGN_IDENTITY` to a Developer ID Application identity to sign with it instead, and `MACOS_NOTARY_PROFILE` to a `notarytool` keychain profile to notarize the disk image as well. A copy signed ad hoc does not update itself; one signed with a Developer ID updates only to apps signed by the same team. The release workflow does both when the repository has the `MACOS_CERTIFICATE_P12`, `MACOS_CERTIFICATE_PASSWORD`, `MACOS_CODESIGN_IDENTITY` and `MACOS_NOTARY_KEY_P8` / `_KEY_ID` / `_ISSUER` (App Store Connect API key) secrets; without them it signs ad hoc.
 
 ## API keys

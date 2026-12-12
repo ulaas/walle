@@ -1,0 +1,7 @@
+[package]
+name = "xtask"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Development tasks for walle, run as `cargo xtask <task>`"
+license = "MIT"
