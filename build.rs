@@ -29,7 +29,7 @@ fn ico(sizes: &[u32]) -> Vec<u8> {
         let rgba = icon_art::rgba(size, icon_art::DEFAULT_ACCENT);
         // Bitmaps run bottom to top, in BGRA.
         for row in rgba.chunks_exact(size as usize * 4).rev() {
-            for px in row.chunks_exact(4) {
+            for px in row.as_chunks::<4>().0 {
                 image.extend([px[2], px[1], px[0], px[3]]);
             }
         }

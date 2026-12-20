@@ -101,7 +101,7 @@ impl TextureCache {
     pub fn put(&mut self, ctx: &Context, key: String, result: Result<ColorImage, String>) {
         let slot = match result {
             Ok(img) => {
-                let [w, h] = img.size;
+                let [w, h] = img.resolution();
                 // Mipmaps keep large sources crisp when shown small, for a third more memory.
                 let bytes = w * h * 4 * 4 / 3;
                 let options = TextureOptions::LINEAR.with_mipmap_mode(Some(TextureFilter::Linear));

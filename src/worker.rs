@@ -35,7 +35,7 @@ pub enum Command {
     LoadImage { tex_key: String, url: String, max_dim: u32, fallback: Option<PathBuf> },
     /// Decode a local file into a texture (full size preview).
     LoadLocal { tex_key: String, path: PathBuf, max_dim: u32 },
-    Download { wp: Wallpaper, after: After },
+    Download { wp: Box<Wallpaper>, after: After },
     SetLocal { key: String, path: PathBuf, fit: FitMode, target: Target },
     /// Ask the desktop for its displays and for what is on them (answers with
     /// `Event::Displays` and `Event::OnDesktop`).

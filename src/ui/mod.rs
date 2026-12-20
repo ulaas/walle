@@ -909,7 +909,7 @@ impl App {
         self.visible_dirty = true;
         if st == Status::Kept && self.config.auto_download_kept && !wp.is_local() && self.local_file(wp).is_none() {
             self.downloading.insert(wp.key());
-            self.worker.send(Command::Download { wp: wp.clone(), after: After::Nothing });
+            self.worker.send(Command::Download { wp: Box::new(wp.clone()), after: After::Nothing });
         }
         self.invalidate(&wp.key());
         self.counts_dirty = true;
@@ -1244,7 +1244,7 @@ impl App {
         }
         let _ = self.lib.upsert(&wp);
         self.downloading.insert(wp.key());
-        self.worker.send(Command::Download { wp, after: After::Nothing });
+        self.worker.send(Command::Download { wp: Box::new(wp), after: After::Nothing });
     }
 
     fn set_wallpaper(&mut self, wp: Wallpaper, target: crate::desktop::Target) {
@@ -1255,7 +1255,7 @@ impl App {
             None => {
                 self.toast(ToastKind::Info, format!("Downloading {}…", wp.display_title()));
                 self.downloading.insert(wp.key());
-                self.worker.send(Command::Download { wp, after: After::SetWallpaper(fit, target) });
+                self.worker.send(Command::Download { wp: Box::new(wp), after: After::SetWallpaper(fit, target) });
             }
         }
     }
@@ -1268,7 +1268,7 @@ impl App {
                 Some(path) => self.worker.send(Command::LoadLocal { tex_key, path, max_dim: 4096 }),
                 None => {
                     self.downloading.insert(wp.key());
-                    self.worker.send(Command::Download { wp: wp.clone(), after: After::Preview(tex_key) });
+                    self.worker.send(Command::Download { wp: Box::new(wp.clone()), after: After::Preview(tex_key) });
                 }
             }
         }

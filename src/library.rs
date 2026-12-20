@@ -570,7 +570,9 @@ impl Library {
         let mut st = self
             .conn
             .prepare("SELECT key, data, status, rating, notes, local_path, added_at FROM wallpapers ORDER BY added_at")?;
-        let rows: Vec<(String, String, i64, i64, String, Option<String>, i64)> = st
+        // key, data, status, rating, notes, local_path, added_at
+        type Row = (String, String, i64, i64, String, Option<String>, i64);
+        let rows: Vec<Row> = st
             .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?)))?
             .collect::<Result<_, _>>()?;
         let mut items = vec![];

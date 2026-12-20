@@ -257,9 +257,9 @@ impl App {
                     let dim = if entry.status == Status::Rejected && self.view == View::Browse { 0.35 } else { 1.0 };
                     let grow = 1.0 + 0.025 * hover_t;
                     // Zoom slightly into the image on hover by shrinking the UV window.
-                    let uv = cover_uv(t.size_vec2(), rect.size());
+                    let uv = cover_uv(t.resolution_vec2(), rect.size());
                     let uv = Rect::from_center_size(uv.center(), uv.size() / grow);
-                    egui::Image::from_texture((t.id(), t.size_vec2()))
+                    egui::Image::from_texture((t.id(), t.resolution_vec2()))
                         .uv(uv)
                         .corner_radius(radius)
                         .tint(Color32::WHITE.gamma_multiply(shown * dim))

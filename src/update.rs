@@ -1157,7 +1157,16 @@ fn open_verified(msi: &Path, sha256: &str) -> Result<std::fs::File, String> {
     }
     let mut file = options.open(msi).map_err(|e| format!("The installer could not be opened ({e})"))?;
     let mut hash = Sha256::new();
-    std::io::copy(&mut file, &mut hash).map_err(|e| format!("The installer could not be read ({e})"))?;
+    // sha2 0.11 no longer implements io::Write, so feed the hasher by hand.
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        match file.read(&mut buf) {
+            Ok(0) => break,
+            Ok(n) => hash.update(&buf[..n]),
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(format!("The installer could not be read ({e})")),
+        }
+    }
     if hex(&hash.finalize()) != sha256.to_ascii_lowercase() {
         return Err("The installer changed after it was checked, so it was not run".into());
     }

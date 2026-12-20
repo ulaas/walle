@@ -76,7 +76,7 @@ impl App {
 
                 let mut image_rect = None;
                 if let Some(t) = &tex {
-                    let size = t.size_vec2();
+                    let size = t.resolution_vec2();
                     let fit = (area.width() / size.x).min(area.height() / size.y);
                     let shown = size * fit * self.lb_zoom;
                     self.lb_pan = clamp_pan(self.lb_pan, shown, rect.size());

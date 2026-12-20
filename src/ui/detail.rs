@@ -62,8 +62,8 @@ impl App {
         let radius = CornerRadius::same(10);
         ui.painter().rect_filled(rect, radius, p.surface2);
         if let Some(t) = tex {
-            egui::Image::from_texture((t.id(), t.size_vec2()))
-                .uv(super::grid::cover_uv(t.size_vec2(), rect.size()))
+            egui::Image::from_texture((t.id(), t.resolution_vec2()))
+                .uv(super::grid::cover_uv(t.resolution_vec2(), rect.size()))
                 .corner_radius(radius)
                 .paint_at(ui, rect);
         }

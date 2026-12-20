@@ -44,12 +44,12 @@ impl Tray {
         let (tx2, ctx2) = (tx.clone(), ctx.clone());
         #[cfg(target_os = "macos")]
         let (tx_reopen, ctx_reopen) = (tx.clone(), ctx.clone());
-        MenuEvent::set_event_handler(Some(move |e: MenuEvent| {
+        MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |e: MenuEvent| {
             if let Some((_, cmd)) = ids.iter().find(|(id, _)| *id == e.id) {
                 let _ = tx2.send(*cmd);
                 ctx2.request_repaint();
             }
-        }));
+        })));
         TrayIconEvent::set_event_handler(Some(move |e: TrayIconEvent| {
             let open = matches!(
                 e,

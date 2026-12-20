@@ -6,7 +6,7 @@
 pub const THRESHOLD: u32 = 8;
 
 pub fn dhash(img: &egui::ColorImage) -> u64 {
-    let [w, h] = img.size;
+    let [w, h] = img.resolution();
     if w == 0 || h == 0 {
         return 0;
     }
@@ -26,7 +26,7 @@ pub fn dhash(img: &egui::ColorImage) -> u64 {
             while y < y1 {
                 let mut x = x0;
                 while x < x1 {
-                    let p = img.pixels[y * w + x];
+                    let p = img.pixels()[y * w + x];
                     sum += 0.299 * p.r() as f32 + 0.587 * p.g() as f32 + 0.114 * p.b() as f32;
                     n += 1.0;
                     x += sx;
@@ -73,9 +73,9 @@ pub fn groups(items: &[(String, u64)]) -> Vec<Vec<String>> {
         }
     }
     let mut map: std::collections::HashMap<usize, Vec<String>> = Default::default();
-    for i in 0..n {
+    for (i, item) in items.iter().enumerate() {
         let r = find(&mut parent, i);
-        map.entry(r).or_default().push(items[i].0.clone());
+        map.entry(r).or_default().push(item.0.clone());
     }
     let mut out: Vec<Vec<String>> = map.into_values().filter(|g| g.len() > 1).collect();
     out.sort_by(|a, b| b.len().cmp(&a.len()).then(a.cmp(b)));

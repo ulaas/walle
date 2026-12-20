@@ -17,10 +17,13 @@ use crate::{
 const PER_PAGE: usize = 60;
 const EXTENSIONS: &[&str] = &["jpg", "jpeg", "png", "webp", "bmp", "gif"];
 
+/// A found image and when it was last modified.
+type Found = (PathBuf, SystemTime);
+
 pub struct LocalFolders {
     folders: Vec<PathBuf>,
     /// (scan time, files sorted newest first)
-    cache: Mutex<Option<(Instant, Vec<(PathBuf, SystemTime)>)>>,
+    cache: Mutex<Option<(Instant, Vec<Found>)>>,
 }
 
 impl LocalFolders {
@@ -33,7 +36,7 @@ impl LocalFolders {
         for f in &self.folders {
             walk(f, 0, &mut out);
         }
-        out.sort_by(|a, b| b.1.cmp(&a.1));
+        out.sort_by_key(|f| std::cmp::Reverse(f.1));
         out.dedup_by(|a, b| a.0 == b.0);
         out
     }

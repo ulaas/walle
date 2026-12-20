@@ -168,7 +168,7 @@ pub fn apply(ctx: &egui::Context, p: &Palette) {
         v.faint_bg_color = p.surface;
         v.extreme_bg_color = p.sunken;
         v.text_edit_bg_color = Some(p.sunken);
-        v.code_bg_color = p.surface2;
+        v.code.bg_color = p.surface2;
         v.hyperlink_color = p.accent_text();
         v.override_text_color = None;
         v.window_corner_radius = CornerRadius::same(14);

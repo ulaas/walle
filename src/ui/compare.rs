@@ -208,7 +208,7 @@ impl App {
         painter.rect_stroke(frame, CornerRadius::same(14), Stroke::new(1.0, p.border), egui::StrokeKind::Inside);
         let img_area = Rect::from_min_max(frame.min + vec2(12.0, 12.0), frame.max - vec2(12.0, 64.0));
         if let Some(t) = self.duel_texture(wp) {
-            let size = t.size_vec2();
+            let size = t.resolution_vec2();
             let s = (img_area.width() / size.x).min(img_area.height() / size.y);
             let r = Rect::from_center_size(img_area.center(), size * s);
             egui::Image::from_texture((t.id(), size)).corner_radius(CornerRadius::same(10)).paint_at(ui, r);
@@ -321,7 +321,7 @@ impl App {
         let avail = child.available_size();
         let img_h = (avail.y - 200.0).max(160.0);
         if let Some(t) = self.duel_texture(&champion) {
-            let size = t.size_vec2();
+            let size = t.resolution_vec2();
             let s = (avail.x * 0.8 / size.x).min(img_h / size.y);
             child.add(egui::Image::from_texture((t.id(), size)).fit_to_exact_size(size * s).corner_radius(CornerRadius::same(12)));
         }
